@@ -1,0 +1,127 @@
+import { Link } from 'react-router-dom'
+import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { useLanguage } from '../i18n'
+import { statusTextColor, type Project } from '../data/projects'
+
+export default function ProjectDetail({ project }: { project: Project }) {
+  const { language, t } = useLanguage()
+
+  return (
+    <article className="bg-cream px-6 py-16 md:py-24">
+      <div className="mx-auto max-w-3xl">
+        <Link
+          to="/projects"
+          className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors duration-300 hover:text-accent-primary"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {t.projectDetail.backButton}
+        </Link>
+
+        <div className="mt-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent-primary">
+            {project.category[language]}
+          </p>
+          <h1 className="mt-2 font-heading text-3xl font-bold text-primary md:text-5xl">
+            {project.title}
+          </h1>
+          <span
+            className={`mt-4 inline-block rounded-full bg-primary/5 px-3 py-1 text-xs font-medium ${statusTextColor[project.status]}`}
+          >
+            {project.status}
+          </span>
+        </div>
+
+        <div className="mt-12 space-y-10">
+          <section>
+            <h2 className="font-heading text-xl font-bold text-primary">
+              {t.projectDetail.overviewLabel}
+            </h2>
+            <p className="mt-3 leading-relaxed text-secondary">{project.overview[language]}</p>
+          </section>
+
+          <section>
+            <h2 className="font-heading text-xl font-bold text-primary">
+              {t.projectDetail.contributionLabel}
+            </h2>
+            <p className="mt-3 leading-relaxed text-secondary">{project.contribution[language]}</p>
+          </section>
+
+          {project.context && (
+            <section className="rounded-xl border-l-4 border-secondary/40 bg-secondary/5 p-6">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-secondary">
+                {t.projectDetail.contextLabel}
+              </h2>
+              <p className="mt-3 leading-relaxed text-secondary">{project.context[language]}</p>
+            </section>
+          )}
+
+          <section>
+            <h2 className="font-heading text-xl font-bold text-primary">
+              {t.projectDetail.lessonsLabel}
+            </h2>
+            <p className="mt-3 leading-relaxed text-secondary">
+              {project.lessonsLearned[language]}
+            </p>
+          </section>
+
+          {project.videos && project.videos.length > 0 && (
+            <section>
+              <h2 className="font-heading text-xl font-bold text-primary">
+                {t.projectDetail.videosLabel}
+              </h2>
+              <div className="mt-4 grid gap-6 sm:grid-cols-2">
+                {project.videos.map((video) => (
+                  <figure key={video.youtubeId}>
+                    <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-dark">
+                      <iframe
+                        className="h-full w-full"
+                        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+                        title={video.title}
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        loading="lazy"
+                        allowFullScreen
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-sm text-secondary">{video.title}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {project.links && project.links.length > 0 && (
+            <section>
+              <h2 className="font-heading text-xl font-bold text-primary">
+                {t.projectDetail.linksLabel}
+              </h2>
+              <ul className="mt-3 space-y-2">
+                {project.links.map((link) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-accent-primary transition-colors duration-300 hover:text-accent-secondary"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      {link.label[language]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <Link
+          to="/projects"
+          className="mt-16 inline-flex items-center gap-2 rounded-full bg-accent-primary px-6 py-3 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          {t.projectDetail.backButton}
+        </Link>
+      </div>
+    </article>
+  )
+}

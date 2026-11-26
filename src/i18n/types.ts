@@ -1,0 +1,101 @@
+export interface FocusArea {
+  number: string
+  label: string
+}
+
+export interface Translations {
+  nav: {
+    name: string
+    home: string
+    about: string
+    experience: string
+    skills: string
+    projects: string
+    contact: string
+    downloadCV: string
+    openMenu: string
+    closeMenu: string
+  }
+  home: {
+    exploreEyebrow: string
+    exploreHeadline: string
+    cards: {
+      about: string
+      experience: string
+      skills: string
+      projects: string
+      contact: string
+    }
+  }
+  notFound: {
+    title: string
+    message: string
+    backHome: string
+  }
+  hero: {
+    greeting: string
+    name: string
+    subheadline: string
+    headline: string
+    intro: string
+    ctaPrimary: string
+    ctaSecondary: string
+    focusAreas: FocusArea[]
+  }
+  about: {
+    label: string
+    eyebrow: string
+    headline: string
+    bio: string[]
+  }
+  experience: {
+    eyebrow: string
+    headline: string
+    responsibilitiesLabel: string
+    skillsLabel: string
+  }
+  projects: {
+    eyebrow: string
+    headline: string
+    viewButton: string
+  }
+  projectDetail: {
+    overviewLabel: string
+    contributionLabel: string
+    contextLabel: string
+    lessonsLabel: string
+    videosLabel: string
+    linksLabel: string
+    backButton: string
+    notFound: string
+  }
+  skills: {
+    eyebrow: string
+    headline: string
+    categories: {
+      business: string
+      technology: string
+      investment: string
+      communication: string
+    }
+  }
+  interests: {
+    eyebrow: string
+    headline: string
+    categories: {
+      business: string
+      technology: string
+      investment: string
+    }
+  }
+  contact: {
+    eyebrow: string
+    headline: string
+    supportingText: string
+  }
+  footer: {
+    statement: string
+    backToTop: string
+    rights: string
+  }
+}
