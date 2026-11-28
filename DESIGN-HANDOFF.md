@@ -5,8 +5,14 @@ This document hands the project to the UI/UX design pass ("claude design"). The 
 ## Stack
 - React 19 + TypeScript + Vite
 - Tailwind CSS v3 (theme tokens in `tailwind.config.js`)
-- Framer Motion (animation), Lucide React (icons), React Router v7 (routing)
+- Framer Motion (animation), Lenis (smooth scroll), Lucide React (icons), React Router v7 (routing)
 - Bilingual EN/ID via a React Context (`src/i18n`), default **EN**
+
+## Visual language (monochrome redesign, Nov 2026)
+- **Colour:** monochrome only (`paper` #F7F6F3, `ink` #0B0B0B, greys). Colour comes only from the hero cut-out photo and project photos. The About page is fully black & white.
+- **Type (self-hosted in `public/fonts`, `src/styles/fonts.css`):** Playfair Display for headings, Inter for UI, IBM Plex Mono for eyebrows, Montserrat for long-form text (`.article`), Caveat for the "hey, i'm" greeting.
+- **Hero:** `public/images/averroes-hero-cutout.webp` (background removed). The silver letters are the same name masked to the cut-out, so replace the photo with another transparent WebP of similar framing.
+- **Motion:** shared ease `src/lib/motion.ts`; primitives in `src/components/motion/*`. Everything respects `prefers-reduced-motion`.
 
 ## Where things live
 | Concern | Location | May the design pass change it? |

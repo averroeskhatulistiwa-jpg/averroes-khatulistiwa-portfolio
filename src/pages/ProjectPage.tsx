@@ -10,7 +10,7 @@ export default function ProjectPage() {
 
   if (!project) {
     return (
-      <p className="bg-cream px-6 py-24 text-center text-secondary">
+      <p className="bg-paper px-6 pb-24 pt-40 text-center text-secondary">
         {t.projectDetail.notFound}
       </p>
     )

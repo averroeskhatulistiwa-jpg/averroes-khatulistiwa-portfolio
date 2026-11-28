@@ -1,20 +1,14 @@
-import { Link as LinkIcon, Mail } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, Link as LinkIcon, Mail } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { contactChannels } from '../data/profile'
-import FadeIn from './FadeIn'
+import { EASE_OUT } from '../lib/motion'
+import MaskText from './motion/MaskText'
+import Magnetic from './motion/Magnetic'
 
 function InstagramGlyph({ className }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="2" y="2" width="20" height="20" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
@@ -22,63 +16,76 @@ function InstagramGlyph({ className }: { className?: string }) {
   )
 }
 
-export default function Contact() {
+export default function Contact({ headline }: { headline?: string }) {
   const { t } = useLanguage()
+  const reduce = useReducedMotion()
 
   const email = contactChannels.find((channel) => channel.id === 'email' && channel.enabled)
   const instagram = contactChannels.find((channel) => channel.id === 'instagram' && channel.enabled)
+  // LinkedIn stays hidden until `enabled: true` is set in src/data/profile.ts.
   const linkedin = contactChannels.find((channel) => channel.id === 'linkedin' && channel.enabled)
 
   return (
-    <section id="contact" className="bg-dark px-6 py-24 text-cream">
-      <FadeIn className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-sm uppercase tracking-widest text-accent-primary">
-          {t.contact.eyebrow}
-        </p>
-        <h2 className="mt-2 font-heading text-4xl font-bold uppercase tracking-wide md:text-5xl">
-          {t.contact.headline}
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-cream/70">{t.contact.supportingText}</p>
+    <section id="contact" className="px-3 pb-3 md:px-4 md:pb-4">
+      <div className="grain relative overflow-hidden rounded-[2rem] bg-ink px-6 py-24 text-paper md:rounded-[2.5rem] md:px-16 md:py-36">
+        <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.10),transparent_65%)]" />
+        <div className="relative mx-auto max-w-5xl">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-paper/50">{t.contact.eyebrow}</p>
+          <MaskText
+            as="h2"
+            text={headline ?? t.contact.headline}
+            className="mt-4 block font-heading text-5xl font-medium leading-[1] tracking-[-0.03em] md:text-8xl"
+          />
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, ease: EASE_OUT, delay: 0.2 }}
+            className="mt-8 max-w-xl text-lg leading-relaxed text-paper/65"
+          >
+            {t.contact.supportingText}
+          </motion.p>
 
-        <div className="mt-10 flex flex-col items-center gap-4">
-          {email && (
-            <a
-              href={email.href}
-              className="inline-flex items-center gap-2 rounded-full bg-accent-primary px-8 py-4 text-base font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
-            >
-              <Mail className="h-5 w-5" />
-              {email.value}
-            </a>
-          )}
-
-          {instagram && (
-            <a
-              href={instagram.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-8 py-4 text-base font-semibold text-cream transition-colors duration-300 hover:border-cream"
-            >
-              <InstagramGlyph className="h-5 w-5" />
-              {instagram.value}
-            </a>
-          )}
-
-          {/*
-            LinkedIn card — intentionally disabled until the profile link is finalized.
-            Flip `enabled: true` and fill in `value`/`href` on the "linkedin" entry
-            in src/data/profile.ts to turn this back on.
-          */}
-          {linkedin && (
-            <a
-              href={linkedin.href}
-              className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-8 py-4 text-base font-semibold text-cream transition-colors duration-300 hover:border-cream"
-            >
-              <LinkIcon className="h-5 w-5" />
-              {linkedin.value}
-            </a>
-          )}
+          <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {email && (
+              <Magnetic>
+                <a
+                  href={email.href}
+                  className="group inline-flex max-w-full items-center gap-3 rounded-full bg-paper px-5 py-4 text-sm font-semibold text-ink sm:px-7 sm:text-base transition-colors duration-300 hover:bg-white"
+                >
+                  <Mail className="h-5 w-5" />
+                  {email.value}
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
+            )}
+            {instagram && (
+              <Magnetic>
+                <a
+                  href={instagram.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 rounded-full border border-paper/25 px-5 py-4 text-sm font-semibold text-paper transition-colors duration-300 hover:border-paper sm:px-7 sm:text-base"
+                >
+                  <InstagramGlyph className="h-5 w-5" />
+                  {instagram.value}
+                </a>
+              </Magnetic>
+            )}
+            {linkedin && (
+              <a
+                href={linkedin.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full border border-paper/25 px-7 py-4 text-base font-semibold text-paper transition-colors duration-300 hover:border-paper"
+              >
+                <LinkIcon className="h-5 w-5" />
+                {linkedin.value}
+              </a>
+            )}
+          </div>
         </div>
-      </FadeIn>
+      </div>
     </section>
   )
 }

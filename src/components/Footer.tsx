@@ -1,7 +1,10 @@
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
+import { useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLanguage } from '../i18n'
-import { profile } from '../data/profile'
+import { contactChannels, profile } from '../data/profile'
+import { scrollToTop } from '../lib/smoothScroll'
 
 const footerLinks = [
   { to: '/', key: 'home' as const },
@@ -14,52 +17,82 @@ const footerLinks = [
 
 export default function Footer() {
   const { t } = useLanguage()
+  const reduce = useReducedMotion()
   const year = new Date().getFullYear()
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
+  const wordY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['40%', '0%'])
+  const channels = contactChannels.filter((channel) => channel.enabled)
 
   return (
-    <footer className="bg-dark px-6 py-12 text-cream">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center">
-        <div>
-          <p className="font-heading text-lg font-bold uppercase tracking-widest">
-            {profile.name}
-          </p>
-          <p className="mt-1 text-sm text-cream/60">{t.hero.subheadline}</p>
+    <footer ref={ref} className="overflow-hidden bg-paper pt-24">
+      <div className="container-page grid gap-12 border-t border-border pt-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <p className="font-heading text-2xl italic text-ink">{t.footer.statement}</p>
         </div>
-
-        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          {footerLinks.map(({ to, key }) => (
-            <NavLink
-              key={key}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `text-sm transition-colors duration-300 hover:text-cream ${
-                  isActive ? 'text-cream' : 'text-cream/60'
-                }`
-              }
-            >
-              {t.nav[key]}
-            </NavLink>
-          ))}
+        <nav className="md:col-span-3">
+          <p className="eyebrow mb-4">Index</p>
+          <ul className="space-y-2">
+            {footerLinks.map(({ to, key }) => (
+              <li key={key}>
+                <NavLink
+                  to={to}
+                  end={to === '/'}
+                  className={({ isActive }) => `text-[15px] transition-colors duration-300 hover:text-ink ${isActive ? 'text-ink' : 'text-secondary'}`}
+                >
+                  {t.nav[key]}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </nav>
+        <div className="md:col-span-4">
+          <p className="eyebrow mb-4">{t.nav.contact}</p>
+          <ul className="space-y-2">
+            {channels.map((channel) => (
+              <li key={channel.id}>
+                <a
+                  href={channel.href}
+                  target={channel.id === 'email' ? undefined : '_blank'}
+                  rel={channel.id === 'email' ? undefined : 'noopener noreferrer'}
+                  className="text-[15px] text-secondary transition-colors duration-300 hover:text-ink"
+                >
+                  {channel.value}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="/files/cv-averroes.pdf" download className="text-[15px] text-secondary transition-colors duration-300 hover:text-ink">
+                {t.nav.downloadCV} ↓
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-        <p className="font-mono text-xs uppercase tracking-widest text-accent-primary">
-          {t.footer.statement}
-        </p>
-
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex items-center gap-2 rounded-full border border-cream/20 px-5 py-2 text-xs font-medium uppercase tracking-widest text-cream/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-cream hover:text-cream"
-        >
-          <ArrowUp className="h-4 w-4" />
-          {t.footer.backToTop}
-        </button>
-
-        <p className="text-xs text-cream/40">
+      <div className="container-page mt-16 flex items-center justify-between gap-4 text-xs text-muted">
+        <p>
           © {year} {profile.name}. {t.footer.rights}
         </p>
+        <button
+          type="button"
+          onClick={() => scrollToTop()}
+          className="group inline-flex items-center gap-2 font-mono uppercase tracking-[0.14em] text-secondary transition-colors hover:text-ink"
+        >
+          {t.footer.backToTop}
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line transition-all duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:border-ink">
+            <ArrowUp className="h-3.5 w-3.5" />
+          </span>
+        </button>
       </div>
+
+      <motion.p
+        style={{ y: wordY }}
+        aria-hidden="true"
+        className="mt-6 select-none whitespace-nowrap pb-[1.5vw] text-center font-heading text-[13.2vw] font-medium leading-[0.9] tracking-[-0.045em] text-ink"
+      >
+        Averroes <span className="italic">K.</span>
+      </motion.p>
     </footer>
   )
 }

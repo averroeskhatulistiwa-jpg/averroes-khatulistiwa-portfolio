@@ -17,15 +17,37 @@ export interface Translations {
     closeMenu: string
   }
   home: {
-    exploreEyebrow: string
-    exploreHeadline: string
-    cards: {
-      about: string
-      experience: string
-      skills: string
-      projects: string
-      contact: string
-    }
+    available: string
+    scroll: string
+    marqueeLabel: string
+    loveLabel: string
+    loveHeadline: string
+    portfolioLabel: string
+    portfolioHeadline: string
+    viewAllProjects: string
+    noCover: string
+    aboutLabel: string
+    aboutHeadline: string
+    fullProfile: string
+    experienceLabel: string
+    experienceHeadline: string
+    fullExperience: string
+    present: string
+  }
+  aboutPage: {
+    label: string
+    coreFocus: string
+    approach: string
+    exploring: string
+    factsFocus: string
+    factsTopics: string
+    factsRecord: string
+    factsRecordValue: string
+    factsContact: string
+    readNext: string
+    browseProjects: string
+    seeExperience: string
+    ctaHeadline: string
   }
   notFound: {
     title: string

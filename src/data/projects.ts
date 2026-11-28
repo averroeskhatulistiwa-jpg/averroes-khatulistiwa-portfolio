@@ -45,24 +45,37 @@ export interface Project {
   videos?: ProjectVideo[]
   /** Web-optimized activity photos, paths relative to public/ (no leading slash). */
   gallery?: string[]
+  /** Cover photo for portfolio tiles, path relative to public/ (no leading slash). */
+  cover?: string
   /** Public Google Drive folder with the fuller body of work for this project. */
   driveUrl?: string
   /** Individual works delivered inside this project/organization. */
   subProjects?: SubProject[]
 }
 
+/** Monochrome status treatment: text tone + whether the dot is filled. */
 export const statusTextColor: Record<ProjectStatus, string> = {
-  Ongoing: 'text-accent-secondary',
-  'In Development': 'text-accent-primary',
+  Ongoing: 'text-ink',
+  'In Development': 'text-ink',
   'Proposal Submitted — Not Realized': 'text-secondary',
-  'Concept Development': 'text-primary',
-  Completed: 'text-accent-secondary',
-  'Educational Project': 'text-primary',
+  'Concept Development': 'text-secondary',
+  Completed: 'text-ink',
+  'Educational Project': 'text-secondary',
+}
+
+export const statusIsActive: Record<ProjectStatus, boolean> = {
+  Ongoing: true,
+  'In Development': true,
+  'Proposal Submitted — Not Realized': false,
+  'Concept Development': false,
+  Completed: false,
+  'Educational Project': false,
 }
 
 export const projects: Project[] = [
   {
     slug: 'watech-imtion',
+    cover: 'images/gallery/watech-imtion/02.jpg',
     title: 'WA-Tech Imtion',
     category: {
       en: 'Business Development & Organizational Leadership',
@@ -146,6 +159,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ipm',
+    cover: 'images/gallery/ipm/01.jpg',
     title: 'Ikatan Pelajar Muhammadiyah (IPM)',
     category: {
       en: 'Organizational Leadership & Entrepreneurship',
@@ -202,6 +216,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gis-uin',
+    cover: 'images/gallery/gis-uin/06.jpg',
     title: 'Galeri Investasi Syariah UIN SGD Internship',
     category: {
       en: 'Investment Education & Capital Markets',
@@ -236,6 +251,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'amphibi-studio',
+    cover: 'images/gallery/amphibi-studio/01.jpg',
     title: 'Amphibi Studio Internship',
     category: {
       en: 'Multimedia & Video Production',
