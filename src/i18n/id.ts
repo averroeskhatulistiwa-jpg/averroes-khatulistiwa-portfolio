@@ -128,5 +128,14 @@ export const id: Translations = {
     statement: 'Terus belajar. Membangun dengan bermakna. Tumbuh secara profesional.',
     backToTop: 'Kembali ke Atas',
     rights: 'Seluruh hak cipta dilindungi.',
+    tagline:
+      'Pelajar yang menjelajahi bisnis, investasi, dan teknologi — belajar lewat aksi dan berbagi prosesnya.',
+    preEyebrow: 'Punya ide atau peluang?',
+    copyEmail: 'Salin alamat email',
+    copied: 'Tersalin!',
+    sendEmail: 'Kirim email',
+    followMe: 'Ikuti saya',
+    workTogether: 'Mari Bekerja Sama',
+    quickLinks: 'Tautan Cepat',
   },
 }

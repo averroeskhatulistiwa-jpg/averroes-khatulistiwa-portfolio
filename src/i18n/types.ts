@@ -122,5 +122,13 @@ export interface Translations {
     statement: string
     backToTop: string
     rights: string
+    tagline: string
+    preEyebrow: string
+    copyEmail: string
+    copied: string
+    sendEmail: string
+    followMe: string
+    workTogether: string
+    quickLinks: string
   }
 }

@@ -1,6 +1,8 @@
 export const profile = {
   name: 'Averroes Khatulistiwa',
   email: 'averroeskhatulistiwa@gmail.com',
+  /** From the CV: SMA Welas Asih, Garut. */
+  location: { en: 'Garut, West Java, Indonesia', id: 'Garut, Jawa Barat, Indonesia' },
 }
 
 export interface ContactChannel {

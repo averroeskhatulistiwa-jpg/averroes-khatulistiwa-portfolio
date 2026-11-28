@@ -128,5 +128,14 @@ export const en: Translations = {
     statement: 'Learning continuously. Building meaningfully. Growing professionally.',
     backToTop: 'Back to Top',
     rights: 'All rights reserved.',
+    tagline:
+      'A student exploring business, investment, and technology — learning by doing and sharing the journey.',
+    preEyebrow: 'Got an idea or an opportunity?',
+    copyEmail: 'Copy email address',
+    copied: 'Copied!',
+    sendEmail: 'Send an email',
+    followMe: 'Follow me',
+    workTogether: "Let's Work Together",
+    quickLinks: 'Quick Links',
   },
 }

@@ -1,20 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Link as LinkIcon, Mail } from 'lucide-react'
+import { ArrowUpRight, Link as LinkIcon } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { contactChannels } from '../data/profile'
 import { EASE_OUT } from '../lib/motion'
 import MaskText from './motion/MaskText'
 import Magnetic from './motion/Magnetic'
-
-function InstagramGlyph({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
+import CopyEmail from './CopyEmail'
+import { InstagramGlyph } from './icons'
 
 export default function Contact({ headline }: { headline?: string }) {
   const { t } = useLanguage()
@@ -49,14 +41,7 @@ export default function Contact({ headline }: { headline?: string }) {
           <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {email && (
               <Magnetic>
-                <a
-                  href={email.href}
-                  className="group inline-flex max-w-full items-center gap-3 rounded-full bg-paper px-5 py-4 text-sm font-semibold text-ink sm:px-7 sm:text-base transition-colors duration-300 hover:bg-white"
-                >
-                  <Mail className="h-5 w-5" />
-                  {email.value}
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
+                <CopyEmail variant="light" />
               </Magnetic>
             )}
             {instagram && (
@@ -84,6 +69,16 @@ export default function Contact({ headline }: { headline?: string }) {
               </a>
             )}
           </div>
+
+          {email && (
+            <a
+              href={email.href}
+              className="group mt-6 inline-flex items-center gap-1.5 text-sm text-paper/55 transition-colors duration-300 hover:text-paper"
+            >
+              {t.footer.sendEmail}
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          )}
         </div>
       </div>
     </section>
