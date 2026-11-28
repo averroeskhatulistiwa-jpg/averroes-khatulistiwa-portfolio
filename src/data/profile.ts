@@ -21,6 +21,13 @@ export const contactChannels: ContactChannel[] = [
     enabled: true,
   },
   {
+    id: 'instagram',
+    label: 'Instagram',
+    value: '@averroes_kh',
+    href: 'https://instagram.com/averroes_kh',
+    enabled: true,
+  },
+  {
     id: 'linkedin',
     label: 'LinkedIn',
     value: '',

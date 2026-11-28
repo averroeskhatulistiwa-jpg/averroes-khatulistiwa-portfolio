@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ExternalLink, FolderOpen } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { statusTextColor, type Project } from '../data/projects'
 
@@ -29,9 +29,49 @@ export default function ProjectDetail({ project }: { project: Project }) {
           >
             {project.status}
           </span>
+
+          {project.driveUrl && (
+            <div className="mt-6">
+              <a
+                href={project.driveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-accent-primary/40 bg-accent-primary/5 px-5 py-2.5 text-sm font-semibold text-accent-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-primary/10"
+              >
+                <FolderOpen className="h-4 w-4" />
+                {t.projectDetail.driveLabel}
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="mt-12 space-y-10">
+          {project.gallery && project.gallery.length > 0 && (
+            <section>
+              <h2 className="font-heading text-xl font-bold text-primary">
+                {t.projectDetail.galleryLabel}
+              </h2>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {project.gallery.map((src, index) => (
+                  <a
+                    key={src}
+                    href={`/${src}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block aspect-square overflow-hidden rounded-xl border border-border bg-dark"
+                  >
+                    <img
+                      src={`/${src}`}
+                      alt={`${project.title} — ${index + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section>
             <h2 className="font-heading text-xl font-bold text-primary">
               {t.projectDetail.overviewLabel}
@@ -110,6 +150,47 @@ export default function ProjectDetail({ project }: { project: Project }) {
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+          {project.subProjects && project.subProjects.length > 0 && (
+            <section>
+              <h2 className="font-heading text-xl font-bold text-primary">
+                {t.projectDetail.worksLabel}
+              </h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {project.subProjects.map((work) => (
+                  <div
+                    key={work.title}
+                    className="flex flex-col rounded-xl border border-border bg-white/40 p-5"
+                  >
+                    <h3 className="font-heading text-base font-bold text-primary">{work.title}</h3>
+                    {work.period && (
+                      <p className="mt-1 font-mono text-xs text-secondary">{work.period[language]}</p>
+                    )}
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {work.roles.map((role) => (
+                        <span
+                          key={role}
+                          className="rounded-full border border-accent-secondary/30 bg-accent-secondary/10 px-2.5 py-1 text-xs font-medium text-accent-secondary"
+                        >
+                          {role}
+                        </span>
+                      ))}
+                    </div>
+                    {work.driveUrl && (
+                      <a
+                        href={work.driveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-primary transition-colors duration-300 hover:text-accent-secondary"
+                      >
+                        <FolderOpen className="h-4 w-4" />
+                        {t.projectDetail.driveLabel}
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
             </section>
           )}
         </div>

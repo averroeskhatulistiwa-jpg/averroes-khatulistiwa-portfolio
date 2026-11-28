@@ -3,10 +3,30 @@ import { useLanguage } from '../i18n'
 import { contactChannels } from '../data/profile'
 import FadeIn from './FadeIn'
 
+function InstagramGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
 export default function Contact() {
   const { t } = useLanguage()
 
   const email = contactChannels.find((channel) => channel.id === 'email' && channel.enabled)
+  const instagram = contactChannels.find((channel) => channel.id === 'instagram' && channel.enabled)
   const linkedin = contactChannels.find((channel) => channel.id === 'linkedin' && channel.enabled)
 
   return (
@@ -28,6 +48,18 @@ export default function Contact() {
             >
               <Mail className="h-5 w-5" />
               {email.value}
+            </a>
+          )}
+
+          {instagram && (
+            <a
+              href={instagram.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-8 py-4 text-base font-semibold text-cream transition-colors duration-300 hover:border-cream"
+            >
+              <InstagramGlyph className="h-5 w-5" />
+              {instagram.value}
             </a>
           )}
 

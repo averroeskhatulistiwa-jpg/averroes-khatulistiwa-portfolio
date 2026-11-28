@@ -64,8 +64,11 @@ export interface Translations {
     contributionLabel: string
     contextLabel: string
     lessonsLabel: string
+    galleryLabel: string
     videosLabel: string
     linksLabel: string
+    worksLabel: string
+    driveLabel: string
     backButton: string
     notFound: string
   }
