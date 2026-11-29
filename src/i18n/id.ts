@@ -75,7 +75,7 @@ export const id: Translations = {
     headline: 'Belajar Lewat Aksi',
     bio: [
       'Saya percaya cara terbaik untuk belajar adalah dengan bertindak — membangun proyek, menguji ide, dan merefleksikan apa yang berhasil.',
-      'Minat saya berada di perpotongan antara bisnis, teknologi, dan investasi, dan saya selalu mencari cara untuk mengubah rasa ingin tahu menjadi sesuatu yang nyata.',
+      'Minat saya berada di antara bisnis, teknologi, dan investasi, dan saya selalu mencari cara untuk mengubah rasa ingin tahu menjadi sesuatu yang nyata.',
     ],
   },
   experience: {
