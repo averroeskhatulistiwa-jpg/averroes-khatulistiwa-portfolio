@@ -29,7 +29,7 @@ This document hands the project to the UI/UX design pass ("claude design"). The 
 2. **GIE PWA status** must stay visible and read exactly `Proposal Submitted — Not Realized` (it's an honest "not realized" case, intentionally).
 3. **Skill tags & status labels stay in English** in both languages (they're plain strings in the data, not translated).
 4. **Bilingual must keep working** — every visible string goes through `t` / `LocalizedText`; test both EN and ID after redesign.
-5. **Contact channels:** Email + Instagram `@averroes_kh` only. LinkedIn is intentionally disabled; WhatsApp intentionally omitted (`src/data/profile.ts` → `contactChannels`).
+5. **Contact channels:** Email, Instagram `@averroes_kh` and WhatsApp `+62 878-7359-0762` (opens `wa.me/6287873590762`, added at Averroes's request on 29 Nov 2026). LinkedIn is intentionally disabled (`src/data/profile.ts` → `contactChannels`; every contact surface reads from it).
 6. **Section order:** Home → About → Experience → Skills → Projects → Contact.
 7. **Keep functional:** project galleries (`public/images/gallery/*`), YouTube embeds, external links, and the **Google Drive** buttons (`driveUrl` on projects and sub-projects). Open external links in a new tab.
 8. **No sensitive files** exposed (internal org docs, certificates, IDs).

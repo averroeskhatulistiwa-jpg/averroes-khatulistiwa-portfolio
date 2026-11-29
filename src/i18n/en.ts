@@ -88,6 +88,8 @@ export const en: Translations = {
     eyebrow: 'Selected Work',
     headline: 'Projects',
     viewButton: 'View',
+    order: 'Newest first',
+    viewProject: 'View project',
   },
   projectDetail: {
     overviewLabel: 'Overview',

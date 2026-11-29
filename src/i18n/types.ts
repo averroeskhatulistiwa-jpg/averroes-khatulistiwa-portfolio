@@ -84,6 +84,8 @@ export interface Translations {
     eyebrow: string
     headline: string
     viewButton: string
+    order: string
+    viewProject: string
   }
   projectDetail: {
     overviewLabel: string

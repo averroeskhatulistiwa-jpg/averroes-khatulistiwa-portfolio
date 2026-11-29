@@ -7,15 +7,19 @@ import { EASE_OUT } from '../lib/motion'
 import HelloLettering from './HelloLettering'
 import Magnetic from './motion/Magnetic'
 
-/** Full-bleed portrait, graded warm and soft so it sits with the About photo and the project covers. */
+/**
+ * Full-bleed portrait, graded warm and soft. The wall is mirrored out to the sides (and softened)
+ * so a wide screen shows the photo at its full height: head, shoulders and suit all in frame.
+ */
 const PHOTO = {
-  src: '/images/hero-portrait-2000.webp',
-  srcSet: '/images/hero-portrait-1200.webp 1200w, /images/hero-portrait-2000.webp 2000w',
+  src: '/images/hero-portrait-wide-2800.webp',
+  srcSet: '/images/hero-portrait-wide-1600.webp 1600w, /images/hero-portrait-wide-2800.webp 2800w',
 }
 
 const nameVariants: Variants = {
   hidden: {},
-  shown: { transition: { staggerChildren: 0.045, delayChildren: 0.85 } },
+  // The name rises once the pen has finished writing "hello, i'm".
+  shown: { transition: { staggerChildren: 0.045, delayChildren: 3.1 } },
 }
 const charVariants: Variants = {
   hidden: { y: '105%' },
@@ -47,40 +51,38 @@ export default function Hero() {
             srcSet={PHOTO.srcSet}
             sizes="100vw"
             alt={t.hero.name}
-            width={2000}
+            width={2840}
             height={1493}
             fetchPriority="high"
-            initial={animate ? { scale: 1.12, opacity: 0 } : false}
+            initial={animate ? { scale: 1.08, opacity: 0 } : false}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.8, ease: EASE_OUT }}
-            className="h-full w-full object-cover object-[52%_30%]"
+            className="h-full w-full object-cover object-[51%_18%]"
           />
         </motion.div>
 
         {/* Scrims: a soft one under the navbar and a deeper one under the name */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/30 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
 
-        {/* hello, i'm — Averroes */}
-        <motion.div style={{ y: textY }} className="absolute inset-x-0 bottom-[4vh] z-10 px-4 md:bottom-[3vh] md:px-8">
+        {/* hello, i'm — written by a pen — then Averroes */}
+        <motion.div style={{ y: textY }} className="absolute inset-x-0 bottom-[7vh] z-10 px-5 md:bottom-[8vh] md:px-[5vw]">
           <h1 className="sr-only">
             {t.hero.greeting} {t.hero.name}
           </h1>
-          <motion.div
-            aria-hidden="true"
-            initial={animate ? { clipPath: 'inset(0 100% 0 0)', opacity: 0.4 } : false}
-            animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
-            transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1], delay: 0.45 }}
-            className="mb-[1vw] pl-[1.2vw]"
-          >
-            <HelloLettering className="h-auto w-[clamp(150px,21vw,380px)] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.25)]" />
-          </motion.div>
+          <div aria-hidden="true" className="mb-[0.6vw] pl-[0.4vw]">
+            <HelloLettering
+              write={animate}
+              delay={0.7}
+              className="h-auto w-[clamp(150px,17vw,320px)] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.25)]"
+            />
+          </div>
           <motion.p
             aria-hidden="true"
             variants={nameVariants}
             initial={animate ? 'hidden' : false}
             animate="shown"
-            className="flex select-none overflow-hidden pb-[0.04em] font-heading text-[clamp(72px,19.5vw,440px)] leading-[0.8] tracking-[-0.045em] text-white"
+            className="flex select-none overflow-hidden pb-[0.06em] font-heading text-[clamp(56px,10vw,190px)] leading-[0.85] tracking-[-0.04em] text-white"
           >
             {Array.from(firstName).map((char, index) => (
               <motion.span key={`${char}-${index}`} variants={charVariants} className="inline-block">

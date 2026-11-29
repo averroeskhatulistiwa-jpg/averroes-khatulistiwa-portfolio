@@ -1,52 +1,85 @@
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ExternalLink, FolderOpen } from 'lucide-react'
 import { useLanguage } from '../i18n'
-import { type Project } from '../data/projects'
+import { wideCover, type Project } from '../data/projects'
+import { EASE_OUT } from '../lib/motion'
 import { StatusTag } from './ProjectTile'
 import MaskText from './motion/MaskText'
 
 export default function ProjectDetail({ project }: { project: Project }) {
   const { language, t } = useLanguage()
+  const reduce = useReducedMotion()
+  const hero = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '12%'])
+  const cover = wideCover(project)
 
   return (
-    <article className="bg-paper pb-24 pt-32 md:pb-36 md:pt-40">
-      <div className="container-page max-w-4xl">
-        <Link
-          to="/projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors duration-300 hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {t.projectDetail.backButton}
-        </Link>
-
-        <div className="mt-8">
-          <p className="eyebrow">{project.category[language]}</p>
-          <MaskText
-            as="h1"
-            text={project.title}
-            immediate
-            className="display-heading mt-4 block text-5xl leading-[1] tracking-[-0.03em] md:text-7xl"
+    <article className="bg-paper">
+      {/* Full-bleed monochrome cover with the project's title over it, like the Home and About heroes */}
+      <section ref={hero} className="relative h-[100svh] min-h-[620px] overflow-hidden bg-ink text-white">
+        {cover && (
+          <motion.img
+            src={cover.src}
+            srcSet={cover.srcSet}
+            sizes="100vw"
+            alt=""
+            width={2400}
+            height={1800}
+            fetchPriority="high"
+            style={{ y: photoY }}
+            initial={reduce ? false : { scale: 1.08, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1.6, ease: EASE_OUT }}
+            className="absolute inset-0 h-full w-full origin-top object-cover"
           />
-          <div className="mt-6">
-            <StatusTag status={project.status} />
-          </div>
+        )}
+        <div
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
+            project.coverTone === 'light' ? 'from-black/90 via-black/55 to-black/30' : 'from-black/80 via-black/25 to-black/35'
+          }`}
+        />
 
-          {project.driveUrl && (
-            <div className="mt-6">
-              <a
-                href={project.driveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ink"
-              >
-                <FolderOpen className="h-4 w-4" />
-                {t.projectDetail.driveLabel}
-              </a>
+        <div className="container-page relative z-10 flex h-full flex-col justify-between pb-12 pt-28 md:pb-16 md:pt-36">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-black/30 px-4 py-2 text-sm font-medium text-white/90 backdrop-blur-md transition-colors duration-300 hover:bg-black/50 hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {t.projectDetail.backButton}
+          </Link>
+
+          <div className="max-w-4xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/75 md:text-xs">{project.category[language]}</p>
+            <MaskText
+              as="h1"
+              text={project.title}
+              immediate
+              delay={0.25}
+              className="mt-4 block font-heading text-[clamp(2.6rem,6.4vw,6rem)] leading-[1] tracking-[-0.03em] text-white"
+            />
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <StatusTag status={project.status} onDark />
+              {project.driveUrl && (
+                <a
+                  href={project.driveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-paper"
+                >
+                  <FolderOpen className="h-4 w-4" />
+                  {t.projectDetail.driveLabel}
+                </a>
+              )}
             </div>
-          )}
+          </div>
         </div>
+      </section>
 
-        <div className="mt-16 space-y-16">
+      <div className="container-page max-w-4xl pb-24 pt-20 md:pb-36 md:pt-28">
+        <div className="space-y-16">
           {project.gallery && project.gallery.length > 0 && (
             <section>
               <h2 className="font-heading text-3xl text-ink">

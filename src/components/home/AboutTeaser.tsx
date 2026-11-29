@@ -7,13 +7,13 @@ import { EASE_OUT } from '../../lib/motion'
 import SectionHeader from '../motion/SectionHeader'
 import Magnetic from '../motion/Magnetic'
 
-/** (03) About me — one wide black-and-white frame, a few large lines, and the door to the full profile. */
+/** (03) About me — the 4:3 portrait in colour, a few large lines, and the door to the full profile. */
 export default function AboutTeaser() {
   const { t } = useLanguage()
   const reduce = useReducedMotion()
   const frame = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] })
-  const imageY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-12%', '12%'])
+  const imageScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.04, 1])
 
   return (
     <section id="about-teaser" className="bg-paper py-24 md:py-36">
@@ -26,14 +26,19 @@ export default function AboutTeaser() {
           whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 1.6, ease: EASE_OUT }}
-          className="relative mt-12 aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-ink md:mt-16 md:aspect-[16/8]"
+          className="relative mt-12 aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-ink md:mt-16"
         >
+          {/* The 4:3 batik portrait shown whole, in colour, with only a slight drift on scroll */}
           <motion.img
-            src="/images/averroes-about.jpeg"
+            src="/images/about-batik-2000.webp"
+            srcSet="/images/about-batik-1200.webp 1200w, /images/about-batik-2000.webp 2000w"
+            sizes="(min-width: 1152px) 1072px, 100vw"
             alt={t.hero.name}
+            width={2000}
+            height={1493}
             loading="lazy"
-            style={{ y: imageY }}
-            className="absolute inset-x-0 top-[-14%] h-[128%] w-full object-cover object-[50%_46%] grayscale contrast-[1.08]"
+            style={{ scale: imageScale }}
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </motion.div>
 

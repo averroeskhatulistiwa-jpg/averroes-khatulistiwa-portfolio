@@ -6,7 +6,7 @@ import { EASE_OUT } from '../lib/motion'
 import MaskText from './motion/MaskText'
 import Magnetic from './motion/Magnetic'
 import CopyEmail from './CopyEmail'
-import { InstagramGlyph } from './icons'
+import { InstagramGlyph, WhatsappGlyph } from './icons'
 
 export default function Contact({ headline }: { headline?: string }) {
   const { t } = useLanguage()
@@ -14,6 +14,7 @@ export default function Contact({ headline }: { headline?: string }) {
 
   const email = contactChannels.find((channel) => channel.id === 'email' && channel.enabled)
   const instagram = contactChannels.find((channel) => channel.id === 'instagram' && channel.enabled)
+  const whatsapp = contactChannels.find((channel) => channel.id === 'whatsapp' && channel.enabled)
   // LinkedIn stays hidden until `enabled: true` is set in src/data/profile.ts.
   const linkedin = contactChannels.find((channel) => channel.id === 'linkedin' && channel.enabled)
 
@@ -54,6 +55,20 @@ export default function Contact({ headline }: { headline?: string }) {
                 >
                   <InstagramGlyph className="h-5 w-5" />
                   {instagram.value}
+                </a>
+              </Magnetic>
+            )}
+            {whatsapp && (
+              <Magnetic>
+                <a
+                  href={whatsapp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${whatsapp.label} ${whatsapp.value}`}
+                  className="inline-flex items-center gap-3 rounded-full border border-paper/25 px-5 py-4 text-sm font-semibold text-paper transition-colors duration-300 hover:border-paper sm:px-7 sm:text-base"
+                >
+                  <WhatsappGlyph className="h-5 w-5" />
+                  {whatsapp.value}
                 </a>
               </Magnetic>
             )}

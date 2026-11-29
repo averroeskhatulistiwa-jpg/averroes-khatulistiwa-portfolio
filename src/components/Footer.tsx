@@ -6,7 +6,7 @@ import { contactChannels, profile } from '../data/profile'
 import { projects } from '../data/projects'
 import CopyEmail from './CopyEmail'
 import Magnetic from './motion/Magnetic'
-import { InstagramGlyph, LinkedinGlyph } from './icons'
+import { InstagramGlyph, LinkedinGlyph, WhatsappGlyph } from './icons'
 
 const quickLinks = [
   { to: '/', key: 'home' as const },
@@ -23,6 +23,7 @@ const routesWithContactCta = new Set(['/', '/about', '/contact'])
 const channelIcon: Record<string, ComponentType<{ className?: string }>> = {
   email: Mail,
   instagram: InstagramGlyph,
+  whatsapp: WhatsappGlyph,
   linkedin: LinkedinGlyph,
 }
 
@@ -32,6 +33,7 @@ export default function Footer() {
 
   const channels = contactChannels.filter((channel) => channel.enabled)
   const instagram = channels.find((channel) => channel.id === 'instagram')
+  const whatsapp = channels.find((channel) => channel.id === 'whatsapp')
   const workTogetherHref = `mailto:${profile.email}?subject=${encodeURIComponent(t.footer.workTogether)}`
   const showPreBand = !routesWithContactCta.has(pathname)
 
@@ -47,17 +49,24 @@ export default function Footer() {
             <Magnetic>
               <CopyEmail variant="dark" />
             </Magnetic>
-            {instagram && (
-              <a
-                href={instagram.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink"
-              >
-                <InstagramGlyph className="h-4 w-4" />
-                {instagram.value}
-              </a>
-            )}
+            <div className="flex flex-wrap justify-center gap-3">
+              {[instagram, whatsapp].filter(Boolean).map((channel) => {
+                const Icon = channelIcon[channel!.id] ?? Mail
+                return (
+                  <a
+                    key={channel!.id}
+                    href={channel!.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${channel!.label} ${channel!.value}`}
+                    className="inline-flex items-center gap-2.5 rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-ink"
+                  >
+                    <Icon className="h-4 w-4" />
+                    {channel!.value}
+                  </a>
+                )
+              })}
+            </div>
           </div>
         </section>
       )}

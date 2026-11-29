@@ -44,25 +44,29 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Full-bleed portrait with the name set over the wall above it (KakaoBank-style hero) */}
+      {/*
+        Full-bleed portrait (KakaoBank-style hero). The photo's wall is widened and its counter
+        continued downward, so the frame can sit wider than the photo: the figure is smaller and
+        higher, hands in view, with the name on one line in the wall above (at the bottom on phones).
+      */}
       <section ref={photoRef} className="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink text-white">
         <motion.img
-          src="/images/about-batik-2000.webp"
-          srcSet="/images/about-batik-1200.webp 1200w, /images/about-batik-2000.webp 2000w"
+          src="/images/about-batik-wide-2800.webp"
+          srcSet="/images/about-batik-wide-1600.webp 1600w, /images/about-batik-wide-2800.webp 2800w"
           sizes="100vw"
           alt={t.hero.name}
-          width={2000}
-          height={1493}
+          width={2840}
+          height={1863}
           fetchPriority="high"
           style={{ y: photoY, scale: photoScale }}
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE_OUT }}
-          className="absolute inset-0 h-full w-full origin-top object-cover object-[56%_0%] md:object-[50%_0%]"
+          className="absolute inset-0 h-full w-full origin-top object-cover object-[52%_0%]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-black/45" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/55" />
 
-        <div className="relative z-10 flex h-full flex-col items-center px-6 pt-[15vh] text-center md:pt-[16vh]">
+        <div className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-14 text-center md:justify-start md:pb-0 md:pt-[17vh]">
           <FadeIn>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">({t.aboutPage.label})</p>
           </FadeIn>
@@ -71,10 +75,9 @@ export default function AboutPage() {
             text={t.hero.name}
             immediate
             delay={0.2}
-            className="mt-4 block max-w-[12ch] font-heading text-[clamp(2.9rem,7.4vw,8.4rem)] leading-[0.95] tracking-[-0.035em] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.22)]"
+            className="mt-3 block font-heading text-[clamp(2.6rem,5.4vw,6.5rem)] leading-[0.98] tracking-[-0.03em] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.25)] md:whitespace-nowrap"
           />
         </div>
-
       </section>
 
       {/* Intro */}

@@ -49,6 +49,13 @@ export interface Project {
   cover?: string
   /** 'light' for a bright, text-heavy cover (a slide or banner): the card lays a deeper scrim under its title. */
   coverTone?: 'light'
+  /**
+   * Monochrome 4:3 cover for the projects list and the project hero, as a base path relative to
+   * public/ (no extension): files `<base>-1200.webp` and `<base>-2400.webp` exist.
+   */
+  coverWide?: string
+  /** Latest month of activity (YYYY-MM), used only to order the projects list newest first. */
+  lastActive: string
   /** Public Google Drive folder with the fuller body of work for this project. */
   driveUrl?: string
   /** Individual works delivered inside this project/organization. */
@@ -56,6 +63,13 @@ export interface Project {
 }
 
 /** Monochrome status treatment: text tone + whether the dot is filled. */
+/** `srcSet` for a project's 4:3 monochrome cover, or undefined when it has none. */
+export function wideCover(project: Project) {
+  if (!project.coverWide) return undefined
+  const base = `/${project.coverWide}`
+  return { src: `${base}-2400.webp`, srcSet: `${base}-1200.webp 1200w, ${base}-2400.webp 2400w` }
+}
+
 export const statusTextColor: Record<ProjectStatus, string> = {
   Ongoing: 'text-ink',
   'In Development': 'text-ink',
@@ -78,6 +92,8 @@ export const projects: Project[] = [
   {
     slug: 'watech-imtion',
     cover: 'images/covers/watech.webp',
+    coverWide: 'images/covers/watech-4x3',
+    lastActive: '2026-08', // CEO term, Sep 2025 – Aug 2026 (experience.ts); still ongoing
     title: 'WA-Tech Imtion',
     category: {
       en: 'Business Development & Organizational Leadership',
@@ -162,6 +178,8 @@ export const projects: Project[] = [
   {
     slug: 'ipm',
     cover: 'images/covers/ipm.webp',
+    coverWide: 'images/covers/ipm-4x3',
+    lastActive: '2026-05', // latest IPM term, Aug 2025 – May 2026 (experience.ts)
     title: 'Ikatan Pelajar Muhammadiyah (IPM)',
     category: {
       en: 'Organizational Leadership & Entrepreneurship',
@@ -194,6 +212,8 @@ export const projects: Project[] = [
     slug: 'gie-pwa',
     cover: 'images/covers/gie-pwa.webp',
     coverTone: 'light',
+    coverWide: 'images/covers/gie-pwa-4x3',
+    lastActive: '2026-07', // proposal files dated Apr – Jul 2026; to confirm with Averroes
     title: 'Galeri Investasi Edukasi (GIE PWA)',
     category: {
       en: 'Investment Education & Social Impact',
@@ -221,6 +241,8 @@ export const projects: Project[] = [
   {
     slug: 'gis-uin',
     cover: 'images/covers/gis-uin.webp',
+    coverWide: 'images/covers/gis-uin-4x3',
+    lastActive: '2026-02', // internship, 12 Jan – 7 Feb 2026 (experience.ts)
     title: 'Galeri Investasi Syariah UIN SGD Internship',
     category: {
       en: 'Investment Education & Capital Markets',
@@ -256,6 +278,8 @@ export const projects: Project[] = [
   {
     slug: 'amphibi-studio',
     cover: 'images/covers/amphibi-studio.webp',
+    coverWide: 'images/covers/amphibi-studio-4x3',
+    lastActive: '2025-05', // internship, 14 Apr – 10 May 2025 (experience.ts)
     title: 'Amphibi Studio Internship',
     category: {
       en: 'Multimedia & Video Production',

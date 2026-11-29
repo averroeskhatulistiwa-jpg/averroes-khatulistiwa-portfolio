@@ -88,6 +88,8 @@ export const id: Translations = {
     eyebrow: 'Pilihan Karya',
     headline: 'Proyek',
     viewButton: 'Lihat',
+    order: 'Terbaru di atas',
+    viewProject: 'Lihat proyek',
   },
   projectDetail: {
     overviewLabel: 'Ringkasan',
