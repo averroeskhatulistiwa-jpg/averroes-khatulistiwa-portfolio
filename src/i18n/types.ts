@@ -25,6 +25,10 @@ export interface Translations {
     portfolioLabel: string
     portfolioHeadline: string
     viewAllProjects: string
+    /** "{n}" is replaced with a number. */
+    worksCount: string
+    photosCount: string
+    allProjectsCard: string
     noCover: string
     aboutLabel: string
     aboutHeadline: string

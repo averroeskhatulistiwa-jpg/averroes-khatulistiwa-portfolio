@@ -1,15 +1,27 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../../i18n'
 import { interestCategories } from '../../data/interests'
-import { experience } from '../../data/experience'
 import { EASE_OUT } from '../../lib/motion'
 import SectionHeader from '../motion/SectionHeader'
 import ScrubText from '../motion/ScrubText'
 import Marquee from '../motion/Marquee'
 
+/**
+ * The organisations I learned and led at, as their own logos (background removed, trimmed).
+ * Heights are tuned per shape so wide wordmarks and tall emblems read at a similar visual weight.
+ */
+const orgLogos = [
+  { name: 'WA-Tech Imtion', src: '/images/logos/watech.webp', height: 'h-9 md:h-11' },
+  { name: 'Ikatan Pelajar Muhammadiyah (IPM)', src: '/images/logos/ipm.webp', height: 'h-14 md:h-[4.25rem]' },
+  { name: 'Galeri Investasi Syariah UIN Sunan Gunung Djati', src: '/images/logos/gis-uin.webp', height: 'h-14 md:h-[4.25rem]' },
+  { name: 'Amphibi Studio', src: '/images/logos/amphibi-studio.webp', height: 'h-11 md:h-14' },
+  { name: 'Peacesantren Welas Asih', src: '/images/logos/welas-asih.webp', height: 'h-11 md:h-[3.25rem]' },
+  { name: 'Galeri Investasi Edukasi PWA', src: '/images/logos/gie-pwa.webp', height: 'h-10 md:h-12' },
+]
+
 function Spark() {
   return (
-    <svg viewBox="0 0 24 24" className="mx-8 h-4 w-4 shrink-0 text-ink/40" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="mx-10 h-3.5 w-3.5 shrink-0 text-ink/25 md:mx-14" aria-hidden="true">
       <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" fill="currentColor" />
     </svg>
   )
@@ -19,9 +31,6 @@ function Spark() {
 export default function LoveSection() {
   const { t } = useLanguage()
   const reduce = useReducedMotion()
-  const places = Array.from(
-    new Set(experience.flatMap((entry) => [entry.organization, entry.affiliation].filter(Boolean) as string[])),
-  ).filter((name) => !name.startsWith('Bidang'))
 
   return (
     <section id="love" className="relative overflow-hidden bg-paper py-24 md:py-36">
@@ -71,10 +80,17 @@ export default function LoveSection() {
 
       <div className="mt-24 md:mt-32">
         <p className="eyebrow mb-6 text-center">{t.home.marqueeLabel}</p>
-        <Marquee>
-          {places.map((place) => (
-            <span key={place} className="flex items-center whitespace-nowrap font-heading text-3xl italic text-ink/80 md:text-5xl">
-              {place}
+        <Marquee className="py-2">
+          {orgLogos.map((logo) => (
+            <span key={logo.src} className="flex items-center">
+              <img
+                src={logo.src}
+                alt={logo.name}
+                title={logo.name}
+                loading="lazy"
+                draggable={false}
+                className={`${logo.height} w-auto select-none opacity-60 grayscale transition-[filter,opacity] duration-500 hover:opacity-100 hover:grayscale-0`}
+              />
               <Spark />
             </span>
           ))}

@@ -47,6 +47,8 @@ export interface Project {
   gallery?: string[]
   /** Cover photo for portfolio tiles, path relative to public/ (no leading slash). */
   cover?: string
+  /** 'light' for a bright, text-heavy cover (a slide or banner): the card lays a deeper scrim under its title. */
+  coverTone?: 'light'
   /** Public Google Drive folder with the fuller body of work for this project. */
   driveUrl?: string
   /** Individual works delivered inside this project/organization. */
@@ -75,7 +77,7 @@ export const statusIsActive: Record<ProjectStatus, boolean> = {
 export const projects: Project[] = [
   {
     slug: 'watech-imtion',
-    cover: 'images/gallery/watech-imtion/02.jpg',
+    cover: 'images/covers/watech.webp',
     title: 'WA-Tech Imtion',
     category: {
       en: 'Business Development & Organizational Leadership',
@@ -159,7 +161,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ipm',
-    cover: 'images/gallery/ipm/01.jpg',
+    cover: 'images/covers/ipm.webp',
     title: 'Ikatan Pelajar Muhammadiyah (IPM)',
     category: {
       en: 'Organizational Leadership & Entrepreneurship',
@@ -190,6 +192,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'gie-pwa',
+    cover: 'images/covers/gie-pwa.webp',
+    coverTone: 'light',
     title: 'Galeri Investasi Edukasi (GIE PWA)',
     category: {
       en: 'Investment Education & Social Impact',
@@ -216,7 +220,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gis-uin',
-    cover: 'images/gallery/gis-uin/06.jpg',
+    cover: 'images/covers/gis-uin.webp',
     title: 'Galeri Investasi Syariah UIN SGD Internship',
     category: {
       en: 'Investment Education & Capital Markets',
@@ -251,7 +255,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'amphibi-studio',
-    cover: 'images/gallery/amphibi-studio/01.jpg',
+    cover: 'images/covers/amphibi-studio.webp',
     title: 'Amphibi Studio Internship',
     category: {
       en: 'Multimedia & Video Production',

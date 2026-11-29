@@ -29,9 +29,10 @@ function Block({ title, children, index }: { title: string; children: ReactNode;
 export default function AboutPage() {
   const { t } = useLanguage()
   const reduce = useReducedMotion()
-  const photoRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start end', 'end start'] })
-  const photoScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.15, 1])
+  const photoRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: photoRef, offset: ['start start', 'end start'] })
+  const photoY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '12%'])
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.06])
 
   const works = projects.reduce((total, project) => total + (project.subProjects?.length ?? 0), 0)
   const record = t.aboutPage.factsRecordValue
@@ -43,52 +44,48 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Intro */}
-      <section className="bg-paper pb-16 pt-36 md:pb-24 md:pt-48">
-        <div className="container-page">
+      {/* Full-bleed portrait with the name set over the wall above it (KakaoBank-style hero) */}
+      <section ref={photoRef} className="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink text-white">
+        <motion.img
+          src="/images/about-batik-2000.webp"
+          srcSet="/images/about-batik-1200.webp 1200w, /images/about-batik-2000.webp 2000w"
+          sizes="100vw"
+          alt={t.hero.name}
+          width={2000}
+          height={1493}
+          fetchPriority="high"
+          style={{ y: photoY, scale: photoScale }}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease: EASE_OUT }}
+          className="absolute inset-0 h-full w-full origin-top object-cover object-[56%_0%] md:object-[50%_0%]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-black/45" />
+
+        <div className="relative z-10 flex h-full flex-col items-center px-6 pt-[15vh] text-center md:pt-[16vh]">
           <FadeIn>
-            <p className="eyebrow">({t.aboutPage.label})</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">({t.aboutPage.label})</p>
           </FadeIn>
           <MaskText
             as="h1"
             text={t.hero.name}
             immediate
-            delay={0.15}
-            className="display-heading mt-4 block text-[clamp(3.2rem,10vw,9rem)] leading-[0.92] tracking-[-0.035em]"
+            delay={0.2}
+            className="mt-4 block max-w-[12ch] font-heading text-[clamp(2.9rem,7.4vw,8.4rem)] leading-[0.95] tracking-[-0.035em] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.22)]"
           />
-          <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12">
-            <FadeIn delay={0.3} className="md:col-span-4">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.hero.subheadline}</p>
-            </FadeIn>
-            <FadeIn delay={0.4} className="md:col-span-8">
-              <p className="font-article text-xl leading-[1.7] text-ink md:text-2xl md:leading-[1.6]">{t.hero.intro}</p>
-            </FadeIn>
-          </div>
         </div>
+
       </section>
 
-      {/* Portrait */}
-      <section className="bg-paper">
-        <div className="container-page">
-          <motion.div
-            ref={photoRef}
-            initial={reduce ? false : { clipPath: 'inset(20% 20% 0% 20% round 32px)' }}
-            whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 1.6, ease: EASE_OUT }}
-            className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-ink md:aspect-[16/9]"
-          >
-            <motion.img
-              src="/images/averroes-about.jpeg"
-              alt={t.hero.name}
-              style={{ scale: photoScale }}
-              className="h-full w-full object-cover object-[50%_42%] grayscale contrast-[1.1]"
-            />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/60 to-transparent p-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 md:p-8">
-              <span>{t.hero.name}</span>
-              <span>{t.about.label}</span>
-            </div>
-          </motion.div>
+      {/* Intro */}
+      <section className="bg-paper pb-8 pt-20 md:pt-28">
+        <div className="container-page grid gap-8 md:grid-cols-12">
+          <FadeIn className="md:col-span-4">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">{t.hero.subheadline}</p>
+          </FadeIn>
+          <FadeIn delay={0.1} className="md:col-span-8">
+            <p className="font-article text-xl leading-[1.7] text-ink md:text-2xl md:leading-[1.6]">{t.hero.intro}</p>
+          </FadeIn>
         </div>
       </section>
 

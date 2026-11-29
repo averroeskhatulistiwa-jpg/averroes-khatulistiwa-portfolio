@@ -92,7 +92,7 @@ export default function Navbar() {
           }`}
         >
           <Link to="/" className="font-heading text-[17px] font-medium tracking-tight text-ink" aria-label={t.nav.name}>
-            Averroes <span className="italic">Khatulistiwa</span>
+            Averroes Khatulistiwa
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex">

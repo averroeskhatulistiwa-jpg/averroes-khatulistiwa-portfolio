@@ -1,11 +1,9 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUp, Download, Mail, MapPin } from 'lucide-react'
-import { useRef, type ComponentType } from 'react'
+import { ArrowRight, Download, Mail, MapPin } from 'lucide-react'
+import type { ComponentType } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n'
 import { contactChannels, profile } from '../data/profile'
 import { projects } from '../data/projects'
-import { scrollToTop } from '../lib/smoothScroll'
 import CopyEmail from './CopyEmail'
 import Magnetic from './motion/Magnetic'
 import { InstagramGlyph, LinkedinGlyph } from './icons'
@@ -31,11 +29,6 @@ const channelIcon: Record<string, ComponentType<{ className?: string }>> = {
 export default function Footer() {
   const { language, t } = useLanguage()
   const { pathname } = useLocation()
-  const reduce = useReducedMotion()
-  const year = new Date().getFullYear()
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const wordY = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['45%', '0%'])
 
   const channels = contactChannels.filter((channel) => channel.enabled)
   const instagram = channels.find((channel) => channel.id === 'instagram')
@@ -70,8 +63,9 @@ export default function Footer() {
       )}
 
       <div className="px-3 pb-3 md:px-4 md:pb-4">
-        <div ref={ref} className="grain relative overflow-hidden rounded-[2rem] bg-ink text-paper md:rounded-[2.5rem]">
-          <div className="container-page grid gap-14 pt-20 md:grid-cols-12 md:gap-10 md:pt-24">
+        {/* The card ends at the action buttons: no bottom bar or wordmark below them (by request). */}
+        <div className="grain relative overflow-hidden rounded-[2rem] bg-ink text-paper md:rounded-[2.5rem]">
+          <div className="container-page grid gap-14 pb-16 pt-20 md:grid-cols-12 md:gap-10 md:pb-24 md:pt-24">
             {/* Identity, contact details, socials, primary actions */}
             <div className="md:col-span-6">
               <Link to="/" className="font-heading text-4xl font-medium tracking-[-0.02em] md:text-5xl">
@@ -186,33 +180,6 @@ export default function Footer() {
               </ul>
             </nav>
           </div>
-
-          <div className="container-page mt-20 flex flex-col gap-6 border-t border-paper/15 pt-8 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-2 text-xs text-paper/50">
-              <p className="font-heading text-sm italic text-paper/60">{t.footer.statement}</p>
-              <p>
-                © {year} {profile.name}. {t.footer.rights}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => scrollToTop()}
-              className="group inline-flex items-center gap-2 self-start font-mono text-xs uppercase tracking-[0.14em] text-paper/60 transition-colors hover:text-paper md:self-auto"
-            >
-              {t.footer.backToTop}
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-paper/25 transition-all duration-500 ease-out-expo group-hover:-translate-y-1 group-hover:border-paper">
-                <ArrowUp className="h-3.5 w-3.5" />
-              </span>
-            </button>
-          </div>
-
-          <motion.p
-            style={{ y: wordY }}
-            aria-hidden="true"
-            className="mt-10 select-none whitespace-nowrap text-center font-heading text-[13.2vw] font-medium leading-[0.85] tracking-[-0.045em] text-paper"
-          >
-            Averroes <span className="italic">K.</span>
-          </motion.p>
         </div>
       </div>
     </footer>
