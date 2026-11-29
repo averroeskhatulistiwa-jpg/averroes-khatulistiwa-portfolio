@@ -45,38 +45,40 @@ export default function AboutPage() {
   return (
     <>
       {/*
-        Full-bleed portrait (KakaoBank-style hero). The photo's wall is widened and its counter
-        continued downward, so the frame can sit wider than the photo: the figure is smaller and
-        higher, hands in view, with the name on one line in the wall above (at the bottom on phones).
+        Full-bleed portrait (KakaoBank-style hero), the photo exactly as Averroes framed it (no
+        widening, no blur). Framed low enough that the hands stay in view; the name sits over the
+        wall on the left, clear of the face (at the bottom on phones).
       */}
       <section ref={photoRef} className="relative h-[100svh] min-h-[600px] overflow-hidden bg-ink text-white">
         <motion.img
-          src="/images/about-batik-wide-2800.webp"
-          srcSet="/images/about-batik-wide-1600.webp 1600w, /images/about-batik-wide-2800.webp 2800w"
+          src="/images/about-portrait-2000.webp"
+          srcSet="/images/about-portrait-1200.webp 1200w, /images/about-portrait-2000.webp 2000w"
           sizes="100vw"
           alt={t.hero.name}
-          width={2840}
-          height={1863}
+          width={2000}
+          height={1493}
           fetchPriority="high"
           style={{ y: photoY, scale: photoScale }}
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE_OUT }}
-          className="absolute inset-0 h-full w-full origin-top object-cover object-[52%_0%]"
+          className="absolute inset-0 h-full w-full origin-top object-cover object-[58%_50%] md:object-[50%_72%]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/55" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25 md:bg-gradient-to-r md:from-black/45 md:via-black/5 md:to-transparent" />
 
-        <div className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-14 text-center md:justify-start md:pb-0 md:pt-[17vh]">
-          <FadeIn>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">({t.aboutPage.label})</p>
-          </FadeIn>
-          <MaskText
-            as="h1"
-            text={t.hero.name}
-            immediate
-            delay={0.2}
-            className="mt-3 block font-heading text-[clamp(2.6rem,5.4vw,6.5rem)] leading-[0.98] tracking-[-0.03em] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.25)] md:whitespace-nowrap"
-          />
+        <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-14 md:justify-center md:px-[5vw] md:pb-0">
+          <div className="md:max-w-[34vw]">
+            <FadeIn>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">({t.aboutPage.label})</p>
+            </FadeIn>
+            <MaskText
+              as="h1"
+              text={t.hero.name}
+              immediate
+              delay={0.2}
+              className="mt-3 block font-heading text-[clamp(2.6rem,4.3vw,5.25rem)] leading-[0.98] tracking-[-0.03em] text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.25)]"
+            />
+          </div>
         </div>
       </section>
 
