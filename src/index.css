@@ -46,6 +46,7 @@ h4,
 h5,
 h6 {
   font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 700;
 }
 
 ::selection {
@@ -67,7 +68,7 @@ h6 {
     @apply font-mono text-xs uppercase tracking-[0.14em] text-secondary;
   }
   .display-heading {
-    @apply font-heading font-medium tracking-[-0.02em] text-ink;
+    @apply font-heading font-bold tracking-[-0.02em] text-ink;
   }
   .btn-ink {
     @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-[transform,background-color] duration-300 ease-out-expo hover:bg-black;
@@ -147,4 +148,11 @@ h6 {
 .group:hover .link-underline,
 .link-underline:hover {
   background-size: 100% 1px;
+}
+
+/* Headings use Poppins at Bold 700 (per request). Placed after @tailwind
+   utilities so it overrides utility weights such as `font-medium` that sit
+   on .font-heading elements across the components. */
+.font-heading {
+  font-weight: 700;
 }

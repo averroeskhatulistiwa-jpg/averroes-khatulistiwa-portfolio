@@ -1,44 +1,55 @@
+/* Poppins — heading / display face */
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/playfair-display-400-normal.woff2') format('woff2');
+  src: url('/fonts/poppins-400-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/playfair-display-500-normal.woff2') format('woff2');
+  src: url('/fonts/poppins-500-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/playfair-display-600-normal.woff2') format('woff2');
+  src: url('/fonts/poppins-600-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('/fonts/playfair-display-700-normal.woff2') format('woff2');
+  src: url('/fonts/poppins-700-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Poppins';
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/playfair-display-400-italic.woff2') format('woff2');
+  src: url('/fonts/poppins-400-italic.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Playfair Display';
+  font-family: 'Poppins';
   font-style: italic;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/playfair-display-500-italic.woff2') format('woff2');
+  src: url('/fonts/poppins-500-italic.woff2') format('woff2');
+}
+/* Bold Italic: headings are forced to 700, and several of them are italic
+   (Navbar active link, project tiles, footer wordmark), so without this
+   face the browser would synthesise a fake bold-italic. */
+@font-face {
+  font-family: 'Poppins';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-700-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';

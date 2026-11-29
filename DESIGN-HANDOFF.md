@@ -10,7 +10,7 @@ This document hands the project to the UI/UX design pass ("claude design"). The 
 
 ## Visual language (monochrome redesign, Nov 2026)
 - **Colour:** monochrome only (`paper` #F7F6F3, `ink` #0B0B0B, greys). Colour comes only from the hero cut-out photo and project photos. The About page is fully black & white.
-- **Type (self-hosted in `public/fonts`, `src/styles/fonts.css`):** Playfair Display for headings, Inter for UI, IBM Plex Mono for eyebrows, Montserrat for long-form text (`.article`), Caveat for the "hey, i'm" greeting.
+- **Type (self-hosted in `public/fonts`, `src/styles/fonts.css`):** Poppins Bold 700 for every heading (the weight is forced in `src/index.css`, so `font-medium` on a heading has no effect; italic headings use the real Bold Italic face), Inter for UI, IBM Plex Mono for eyebrows, Montserrat for long-form text (`.article`), Caveat for the "hey, i'm" greeting.
 - **Hero:** `public/images/averroes-hero-cutout.webp` (background removed). The silver letters are the same name masked to the cut-out, so replace the photo with another transparent WebP of similar framing.
 - **Motion:** shared ease `src/lib/motion.ts`; primitives in `src/components/motion/*`. Everything respects `prefers-reduced-motion`.
 
