@@ -58,6 +58,8 @@ export interface Project {
   lastActive: string
   /** Public Google Drive folder with the fuller body of work for this project. */
   driveUrl?: string
+  /** The project's own Instagram account, shown with the project's info on its page. */
+  instagram?: { handle: string; url: string }
   /** Individual works delivered inside this project/organization. */
   subProjects?: SubProject[]
 }
@@ -122,8 +124,10 @@ export const projects: Project[] = [
       'images/gallery/watech-imtion/03.jpg',
       'images/gallery/watech-imtion/04.jpg',
       'images/gallery/watech-imtion/05.jpg',
+      'images/gallery/watech-imtion/06.jpg',
     ],
     driveUrl: 'https://drive.google.com/drive/folders/1DAcbbE1QYWxpajvfshETckiLE_ga31dq?usp=sharing',
+    instagram: { handle: '@imtiontech', url: 'https://www.instagram.com/imtiontech/' },
     subProjects: [
       {
         title: 'WAHC Kids Vol. 7',
@@ -207,11 +211,11 @@ export const projects: Project[] = [
       'images/gallery/ipm/06.jpg',
     ],
     driveUrl: 'https://drive.google.com/drive/folders/1AbE09npJP0tnLWFwiDt43Y91sFPW9fkq?usp=sharing',
+    instagram: { handle: '@pripm_smawelasasih', url: 'https://www.instagram.com/pripm_smawelasasih/' },
   },
   {
     slug: 'gie-pwa',
-    cover: 'images/covers/gie-pwa.webp',
-    coverTone: 'light',
+    cover: 'images/covers/gie-pwa.webp', // the IDX building, kept in its own colour
     coverWide: 'images/covers/gie-pwa-4x3',
     lastActive: '2026-07', // proposal files dated Apr – Jul 2026; to confirm with Averroes
     title: 'Galeri Investasi Edukasi (GIE PWA)',
@@ -274,6 +278,7 @@ export const projects: Project[] = [
       'images/gallery/gis-uin/06.jpg',
     ],
     driveUrl: 'https://drive.google.com/drive/folders/1bE3tdLK0Ca5JQa61U8xhZJVEVJ9DuUDS?usp=sharing',
+    instagram: { handle: '@gisbeiuinbandung', url: 'https://www.instagram.com/gisbeiuinbandung/' },
   },
   {
     slug: 'amphibi-studio',
@@ -307,5 +312,6 @@ export const projects: Project[] = [
     ],
     gallery: ['images/gallery/amphibi-studio/01.jpg', 'images/gallery/amphibi-studio/02.jpg'],
     driveUrl: 'https://drive.google.com/drive/folders/19cRtwXOdy8VBKu978j2BgBrvBLrC2zJ2?usp=sharing',
+    instagram: { handle: '@amphibi_studio', url: 'https://www.instagram.com/amphibi_studio/' },
   },
 ]

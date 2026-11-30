@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n'
 import { wideCover, type Project } from '../data/projects'
 import { EASE_OUT } from '../lib/motion'
 import { StatusTag } from './ProjectTile'
+import { InstagramGlyph } from './icons'
 import MaskText from './motion/MaskText'
 
 export default function ProjectDetail({ project }: { project: Project }) {
@@ -71,6 +72,18 @@ export default function ProjectDetail({ project }: { project: Project }) {
                 >
                   <FolderOpen className="h-4 w-4" />
                   {t.projectDetail.driveLabel}
+                </a>
+              )}
+              {project.instagram && (
+                <a
+                  href={project.instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram ${project.instagram.handle}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/20 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors duration-300 hover:border-white hover:bg-black/40"
+                >
+                  <InstagramGlyph className="h-4 w-4" />
+                  {project.instagram.handle}
                 </a>
               )}
             </div>
