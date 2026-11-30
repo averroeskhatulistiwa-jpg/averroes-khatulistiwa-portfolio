@@ -54,6 +54,11 @@ export interface Project {
    * public/ (no extension): files `<base>-1200.webp` and `<base>-2400.webp` exist.
    */
   coverWide?: string
+  /**
+   * Optional different photo for the project page's full-bleed hero (same file pattern as
+   * `coverWide`); when absent the hero uses `coverWide`.
+   */
+  coverHero?: string
   /** Latest month of activity (YYYY-MM), used only to order the projects list newest first. */
   lastActive: string
   /** Public Google Drive folder with the fuller body of work for this project. */
@@ -67,8 +72,17 @@ export interface Project {
 /** Monochrome status treatment: text tone + whether the dot is filled. */
 /** `srcSet` for a project's 4:3 monochrome cover, or undefined when it has none. */
 export function wideCover(project: Project) {
-  if (!project.coverWide) return undefined
-  const base = `/${project.coverWide}`
+  return coverFiles(project.coverWide)
+}
+
+/** `srcSet` for the project page hero: its own photo when it has one, else the 4:3 list cover. */
+export function heroCover(project: Project) {
+  return coverFiles(project.coverHero ?? project.coverWide)
+}
+
+function coverFiles(path?: string) {
+  if (!path) return undefined
+  const base = `/${path}`
   return { src: `${base}-2400.webp`, srcSet: `${base}-1200.webp 1200w, ${base}-2400.webp 2400w` }
 }
 
@@ -95,6 +109,7 @@ export const projects: Project[] = [
     slug: 'watech-imtion',
     cover: 'images/covers/watech.webp',
     coverWide: 'images/covers/watech-4x3',
+    coverHero: 'images/covers/watech-hero',
     lastActive: '2026-08', // CEO term, Sep 2025 – Aug 2026 (experience.ts); still ongoing
     title: 'WA-Tech Imtion',
     category: {
@@ -183,6 +198,7 @@ export const projects: Project[] = [
     slug: 'ipm',
     cover: 'images/covers/ipm.webp',
     coverWide: 'images/covers/ipm-4x3',
+    coverHero: 'images/covers/ipm-hero',
     lastActive: '2026-05', // latest IPM term, Aug 2025 – May 2026 (experience.ts)
     title: 'Ikatan Pelajar Muhammadiyah (IPM)',
     category: {
@@ -215,7 +231,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gie-pwa',
-    cover: 'images/covers/gie-pwa.webp', // the IDX building, kept in its own colour
+    cover: 'images/covers/gie-pwa.webp', // the IDX building, monochrome like the rest
     coverWide: 'images/covers/gie-pwa-4x3',
     lastActive: '2026-07', // proposal files dated Apr – Jul 2026; to confirm with Averroes
     title: 'Galeri Investasi Edukasi (GIE PWA)',

@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ExternalLink, FolderOpen } from 'lucide-react'
 import { useLanguage } from '../i18n'
-import { wideCover, type Project } from '../data/projects'
+import { heroCover, type Project } from '../data/projects'
 import { EASE_OUT } from '../lib/motion'
 import { StatusTag } from './ProjectTile'
 import { InstagramGlyph } from './icons'
@@ -15,7 +15,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const hero = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
   const photoY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '12%'])
-  const cover = wideCover(project)
+  const cover = heroCover(project)
 
   return (
     <article className="bg-paper">
