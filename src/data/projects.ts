@@ -300,6 +300,7 @@ export const projects: Project[] = [
     slug: 'amphibi-studio',
     cover: 'images/covers/amphibi-studio.webp',
     coverWide: 'images/covers/amphibi-studio-4x3',
+    coverHero: 'images/covers/amphibi-studio-hero',
     lastActive: '2025-05', // internship, 14 Apr – 10 May 2025 (experience.ts)
     title: 'Amphibi Studio Internship',
     category: {
